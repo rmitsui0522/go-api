@@ -1,4 +1,4 @@
 .env
-app/tmp
+*/tmp
 dev/sql
 server/db

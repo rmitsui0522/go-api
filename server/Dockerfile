@@ -1,7 +1,6 @@
-FROM golang:1.17
+FROM golang:1.21-bookworm as builder
 
 WORKDIR /app
-# COPY ./app /app
 
 # ホットリロードツール
 RUN go install github.com/cosmtrek/air@v1.27.3

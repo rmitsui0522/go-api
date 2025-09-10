@@ -1,4 +1,4 @@
-package logger
+package main
 
 import (
 	"net/http"
@@ -7,7 +7,7 @@ import (
 	"go.uber.org/zap/zapcore"
 )
 
-var log *zap.Logger
+var logger *zap.Logger
 
 func init() {
 	var err error
@@ -19,7 +19,7 @@ func init() {
 	encoderConfig.EncodeTime = zapcore.ISO8601TimeEncoder
 	config.EncoderConfig = encoderConfig
 
-	log, err = config.Build(zap.AddCallerSkip(1))
+	logger, err = config.Build(zap.AddCallerSkip(1))
 
 	if err != nil {
 		panic(err)
@@ -27,23 +27,23 @@ func init() {
 }
 
 func Info(message string, fields ...zap.Field) {
-	log.Info(message, fields...)
+	logger.Info(message, fields...)
 }
 
 func Debug(message string, fields ...zap.Field) {
-	log.Debug(message, fields...)
+	logger.Debug(message, fields...)
 }
 
 func Error(message string, fields ...zap.Field) {
-	log.Error(message, fields...)
+	logger.Error(message, fields...)
 }
 
 func Fatal(message string, fields ...zap.Field) {
-	log.Fatal(message, fields...)
+	logger.Fatal(message, fields...)
 }
 
 func Panic(message string, fields ...zap.Field) {
-	log.Panic(message, fields...)
+	logger.Panic(message, fields...)
 }
 
 func RequestInfo(message string, r *http.Request) {
@@ -52,5 +52,5 @@ func RequestInfo(message string, r *http.Request) {
 	requestUri := zap.String("requestUri", r.RequestURI)
 	host := zap.String("host", r.Host)
 
-	log.Info(message, proto, method, requestUri, host)
+	logger.Info(message, proto, method, requestUri, host)
 }

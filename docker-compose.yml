@@ -15,7 +15,7 @@ services:
     ports:
       - ${PORT}:${PORT}
     volumes:
-      - ./sample:/app
+      - ./app:/app
     depends_on:
       - database
 

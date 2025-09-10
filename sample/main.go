@@ -2,20 +2,19 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"os"
 	"os/signal"
 
-	"go-api/pkg/connection"
-	"go-api/pkg/handler"
-	"go-api/pkg/logger"
+	"github.com/gorilla/mux"
 )
 
 func main() {
 
 	server := &http.Server{
-		Addr:    connection.Port(),
-		Handler: handler.New(),
+		Addr:    ":" + os.Getenv("PORT"),
+		Handler: handler(),
 	}
 
 	go func() {
@@ -32,9 +31,26 @@ func main() {
 		logger.Info("Server stopped.")
 	}()
 
-	logger.Info("server listening on http://localhost" + connection.Port())
-
 	if err := server.ListenAndServe(); err != http.ErrServerClosed {
 		logger.Fatal("server.ListenAndServe() failed: " + err.Error())
 	}
+}
+
+func handler() http.Handler {
+	// initialize routers
+	api := mux.NewRouter()
+
+	// register routes
+	api.HandleFunc("/health", health).Methods("GET")
+
+	return api
+}
+
+func health(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(http.StatusOK)
+
+	body := map[string]string{"message": "Hello, sample api.", "version": "1.0.0"}
+
+	json.NewEncoder(w).Encode(body)
 }
